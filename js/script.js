@@ -67,6 +67,9 @@
   document.addEventListener('DOMContentLoaded', () => {
     initHeroSequence();
     initHeroScrollTransition();
+    initScrollProgress();
+    initProjectSpotlight();
+    initProjectOrbit();
     initNavbarScroll();
     initMobileNav();
     initScrollObserver();
@@ -99,6 +102,95 @@
         heroBgText.style.opacity = '0.35';
       }, 700);
     }
+  }
+
+  // Slim page progress indicator, updated once per animation frame.
+  function initScrollProgress() {
+    const progress = document.getElementById('scrollProgress');
+    if (!progress) return;
+
+    let ticking = false;
+    function updateProgress() {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const amount = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+      progress.style.transform = `scaleX(${Math.min(Math.max(amount, 0), 1)})`;
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateProgress);
+    }, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  // Pointer-following light adds depth to project cards on precise pointing devices.
+  function initProjectSpotlight() {
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const bounds = card.getBoundingClientRect();
+        card.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
+        card.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
+      }, { passive: true });
+    });
+  }
+
+  // Scroll progress moves each featured project around a shared 3D orbit.
+  // Mobile and reduced-motion users keep the simple vertical project list.
+  function initProjectOrbit() {
+    const space = document.getElementById('projectOrbitSpace');
+    const stage = document.getElementById('projectOrbitStage');
+    const nameLabel = document.getElementById('orbitProjectName');
+    if (!space || !stage || !nameLabel) return;
+
+    const cards = [...space.querySelectorAll('.project-card')];
+    const desktopMotion = window.matchMedia('(min-width: 1000px) and (prefers-reduced-motion: no-preference)');
+    if (!desktopMotion.matches || cards.length < 2) return;
+
+    space.classList.add('orbit-enabled');
+    cards.forEach(card => card.classList.add('orbit-card'));
+    let ticking = false;
+
+    function updateOrbit() {
+      const scrollRange = Math.max(space.offsetHeight - stage.offsetHeight, 1);
+      const progress = Math.min(Math.max(-space.getBoundingClientRect().top / scrollRange, 0), 1);
+      const rotation = progress * 240;
+      let frontIndex = 0;
+      let frontScore = -1;
+
+      cards.forEach((card, index) => {
+        const angle = index * (360 / cards.length) - rotation;
+        const radians = angle * Math.PI / 180;
+        const facing = (1 + Math.cos(radians)) / 2;
+        card.style.setProperty('--orbit-angle', `${angle}deg`);
+        card.style.setProperty('--orbit-scale', `${0.9 + facing * 0.1}`);
+        card.style.setProperty('--orbit-glow', `${0.025 + facing * 0.09}`);
+        card.style.opacity = `${0.86 + facing * 0.14}`;
+        card.style.filter = `saturate(${0.9 + facing * 0.1})`;
+        card.style.zIndex = String(Math.round(facing * 100));
+        if (facing > frontScore) {
+          frontScore = facing;
+          frontIndex = index;
+        }
+      });
+
+      nameLabel.textContent = cards[frontIndex].querySelector('.project-title')?.textContent || 'SELECTED WORK';
+      ticking = false;
+    }
+
+    function requestOrbitUpdate() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateOrbit);
+    }
+
+    window.addEventListener('scroll', requestOrbitUpdate, { passive: true });
+    window.addEventListener('resize', requestOrbitUpdate, { passive: true });
+    requestOrbitUpdate();
   }
 
   // ===========================================================================

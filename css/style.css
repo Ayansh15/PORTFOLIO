@@ -1621,6 +1621,45 @@ body.cursor-project-hover .cursor-text {
 }
 
 /* -----------------------------------------------------------------------------
+   Resume preview
+   ----------------------------------------------------------------------------- */
+.resume-preview-card {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.resume-preview-card > a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.resume-preview-card img {
+  width: 100%;
+  height: auto;
+}
+
+.resume-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.resume-actions .btn {
+  justify-content: center;
+}
+
+/* -----------------------------------------------------------------------------
    14. FLOATING STICKY AVATAR CONNECT WIDGET
    - Constantly sticks to the bottom-right of the viewport
    - Greeting speech bubble appears for the first 5 seconds

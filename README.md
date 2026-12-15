@@ -1,12 +1,11 @@
-# PORTFOLIO
-Hi, my name is Ayan and i am creating my own profolio website 
-# AI-TOOLS\
-1. Antigravity-for coding and debbuging my project 
-2. gpt image generator- for image generation used in background 
+# Ayan Sharma Portfolio
 
-# OTHER TOOLS 
-1. pinterest- taking ideas for templates
+Static portfolio built with HTML, CSS, and vanilla JavaScript.
 
+## Featured work
 
-------------------------------------{PORTFOLIO}-----------------------------------------------
+- BrandGuard AI — CodeNexus India 2026 project built with the participating team TriX; Ayan served as team leader.
+- Manthan 2026 — intercollegiate fest platform for Poddar Group of Institutions.
+- File Encryption & Decryption Tool — C programming project.
 
+The Resume section displays a preview of the current CV and links to the downloadable PDF.

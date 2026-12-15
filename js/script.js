@@ -22,66 +22,42 @@
   // Strictly mirrors the PRD requirements and authentic resume details.
   // ===========================================================================
   const CASE_STUDIES = {
+    brandguard: {
+      category: "01 / CODE NEXUS INDIA 2026 · PARTICIPATING TEAM TRIX",
+      title: "BRANDGUARD AI",
+      subtitle: "Brand-compliance review for campaign files",
+      overview: "A platform that detects outdated claims in uploaded campaign files when approved brand facts, such as prices, change.",
+      whatIBuilt: "Participated as team leader with Team TriX for CodeNexus India 2026. The platform processes PDF, DOCX, XLSX, CSV, and image files using OCR, then surfaces the matched excerpt, detected and approved values, and the reason for the mismatch. The reviewer workflow includes assignment, due dates, correction and resolution states, and audit history.",
+      technologies: ["React", "TypeScript", "Vite", "FastAPI", "SQLAlchemy", "PostgreSQL", "Docker", "Tesseract OCR"],
+      keyFeatures: ["Processes common office files, CSVs, and images", "Shows source excerpts alongside detected and approved values", "Supports reviewer assignment, due dates, corrections, and resolution", "Maintains audit history"],
+      challenges: "Making review findings traceable to the relevant campaign excerpt and giving reviewers a clear workflow for corrections and resolution.",
+      status: "CodeNexus India 2026 participating team TriX reached National Finalist status, ranking 43rd among 50 finalist teams selected from 1,537 participants.",
+      liveUrl: "https://tri-x-project.vercel.app",
+      repoUrl: "https://github.com/Ayansh15/TriX-Project"
+    },
     manthan: {
-      category: "01 / FULL-STACK FEST PLATFORM",
+      category: "02 / FULL-STACK FEST PLATFORM",
       title: "MANTHAN 2026",
-      subtitle: "Intercollegiate Fest Platform for Poddar Group of Institutions",
-      overview: "Manthan 2026 is an end-to-end full-stack digital fest management solution designed to handle attendee traffic across multiple collegiate departments and institutions.",
-      whatIBuilt: "Architected the backend and frontend registration workflow, pass generation logic, and the administrative console.",
-      technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "QR Code Generation & Cryptographic Verification"],
-      keyFeatures: [
-        "Dynamic multi-event registration system with input validation",
-        "Unique QR-coded digital entry passes generated instantly upon confirmation",
-        "Administrative dashboard providing real-time attendee check-in counts and event roster controls",
-        "Role-based authentication protecting attendee records"
-      ],
-      challenges: "Ensuring instant, low-latency generation of scannable QR passes while managing concurrent registrations during peak enrollment spikes.",
-      status: "Production deployment for Poddar Group of Institutions."
+      subtitle: "Poddar Group of Institutions",
+      overview: "An intercollegiate fest platform built to support event registration and fest management.",
+      whatIBuilt: "Built event registration, QR-coded digital passes, and an admin panel for fest management.",
+      technologies: ["React", "Node.js", "MongoDB", "QR-coded passes"],
+      keyFeatures: ["Event registration", "Digital QR-coded passes", "Administrative fest management panel"],
+      challenges: "Connecting registration, pass generation, and organizer workflows in one fest platform.",
+      status: "Built for Poddar Group of Institutions.",
+      repoUrl: "https://github.com/Ayansh15"
     },
-    tricon: {
-      category: "02 / GLOBAL HACKATHON COLLABORATION",
-      title: "TRICON",
-      subtitle: "2nd NextGen Hackathon — ACM Fremont Chapter, USA (with SCRS)",
-      overview: "Participated in an intensive global hackathon hosted by the ACM Fremont Chapter in association with SCRS. Our team engineered and pitched a real-world concept against international student developers.",
-      whatIBuilt: "Collaborated closely within a 4-person multidisciplinary engineering unit: Team GPAK (Pragya Sharma, Khyati Pathak, Garvit Manwani, and Ayan Sharma). Formulated architecture diagrams, technical feasibility specs, and the core presentation deck.",
-      technologies: ["ACM Fremont Chapter Framework", "SCRS Integration", "Team GPAK Collaboration", "System Architecture", "Technical Pitching"],
-      keyFeatures: [
-        "Rapid 48-hour ideation-to-pitch turnaround",
-        "Comprehensive problem statement analysis and targeted market solutioning",
-        "Collaborative division of technical research and deck execution"
-      ],
-      challenges: "Navigating cross-time-zone synchronization and refining complex technical features into an authoritative, high-impact investor/jury pitch under strict time constraints.",
-      status: "Presented and pitched successfully as Team GPAK."
-    },
-    autoclicker: {
-      category: "03 / PERSONAL UTILITY TOOL",
-      title: "DESKTOP AUTO CLICKER",
-      subtitle: "Python Input Automation with Native Windows Sound Workaround",
-      overview: "A lightweight, reliable desktop utility built to automate precise mouse input routines for testing and workflow automation without burdensome dependencies.",
-      whatIBuilt: "Built the graphical interface with CustomTkinter and engineered click injection routines via PyAutoGUI.",
-      technologies: ["Python", "CustomTkinter", "PyAutoGUI", "winsound", "Windows API"],
-      keyFeatures: [
-        "Clean modern dark GUI crafted with CustomTkinter",
-        "Millisecond-level click interval tuning and coordinate lock-in",
-        "Global keyboard hotkeys for immediate start/stop safety toggles"
-      ],
-      challenges: "Technical Challenge: Python 3.14 on newer Windows updates caused compatibility issues and unexpected crashes when relying on standard audio/pygame backends. Successfully resolved this by replacing the dependency with native Windows winsound for instant acoustic click alerts.",
-      status: "Open-source personal desktop utility."
-    },
-    clonelab: {
-      category: "04 / INTERFACE LAB",
-      title: "CLONE LAB",
-      subtitle: "Dissecting & Recreating Real-World Production UIs",
-      overview: "To attain instinctive mastery of CSS layout algorithms, responsive viewports, and clean semantic markup, I conducted dedicated structural dissections of major commercial consumer platforms.",
-      whatIBuilt: "Rebuilt core interfaces from scratch: an iterative Swiggy food delivery experience, a Netflix streaming homepage, and a Dineout restaurant discovery card interface.",
-      technologies: ["Semantic HTML5", "CSS3 Flexbox & Grid", "Horizontal Overflow Scrolling", "Image Handling & Lazy Loading", "Typography Matching"],
-      keyFeatures: [
-        "Swiggy Clone: Multi-iteration refactoring, progressively mastering complex responsive grids and layout flows",
-        "Netflix Clone: Recreation of the iconic landing experience accompanied by a comprehensive Hinglish walkthrough tutorial",
-        "Dineout UI: Intricate card hierarchy, tag badges, and rating components"
-      ],
-      challenges: "Achieving pixel-faithful typography spacing, handling dynamic horizontal overflow cards without ugly scrollbars, and ensuring mobile touch friendliness.",
-      status: "Completed interface practice lab."
+    encryption: {
+      category: "03 / C PROGRAMMING PROJECT",
+      title: "FILE ENCRYPTION & DECRYPTION TOOL",
+      subtitle: "A C program using file handling",
+      overview: "A program for encrypting and decrypting files, created to apply foundational programming concepts and file handling.",
+      whatIBuilt: "Created the file encryption and decryption program in C.",
+      technologies: ["C", "File handling"],
+      keyFeatures: ["Encrypts files", "Decrypts files", "Practices foundational C and file handling"],
+      challenges: "Applying file handling concepts to read, transform, and write file contents.",
+      status: "Personal programming project.",
+      repoUrl: "https://github.com/Ayansh15/File-Encryption---Decryption-Tool"
     }
   };
 
@@ -321,6 +297,7 @@
       if (!data) return;
 
       const techItems = data.technologies.map(t => `<span class="tech-pill">${t}</span>`).join('');
+      const projectLinks = [data.liveUrl && `<a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-secondary"><span>LIVE PROJECT</span></a>`, data.repoUrl && `<a href="${data.repoUrl}" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-secondary"><span>GITHUB REPO</span></a>`].filter(Boolean).join('');
       const featureItems = data.keyFeatures.map(f => `<li>${f}</li>`).join('');
 
       modalBody.innerHTML = `
@@ -362,16 +339,7 @@
 
         <div class="modal-block" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle);">
           <h4>Explore Further</h4>
-          <div class="project-action-row" style="margin-top: 0.75rem;">
-            <a href="https://www.linkedin.com/in/ayan-sharma-420218369/" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-secondary">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-              <span>DISCUSS ON LINKEDIN</span>
-            </a>
-            <a href="https://github.com/Ayansh15" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-secondary">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span>VIEW GITHUB REPO</span>
-            </a>
-          </div>
+          <div class="project-action-row" style="margin-top: 0.75rem;">${projectLinks}</div>
         </div>
       `;
 
@@ -676,21 +644,22 @@
 
     const COMMANDS = {
       'cat stats': [
-        'fetching system benchmarks...',
-        'RAM Usage: 42% | Active Threads: 8',
-        'Projects Shipped: Manthan 2026, TriCon ACM, AutoClicker',
-        'Academic Track: B.Tech CSE (Sem 2)'
+        'Current role: Computer Science undergraduate',
+        'CodeNexus India 2026 participating team: TriX',
+        'Role: Team Leader for that competition team',
+        'Recognition: CodeNexus India 2026 National Finalist',
+        'Rank: 43rd among 50 finalist teams from 1,537 participants'
       ],
       'cat stack': [
-        'Frontend: HTML5, CSS3, Vanilla JS, React.js',
-        'Backend: Node.js, Express, MongoDB, REST APIs',
-        'Languages: C++, Python, JavaScript',
-        'Workflows: Git/GitHub, GenAI & Prompt Engineering'
+        'Frontend: React, TypeScript, Vite, HTML, CSS',
+        'Backend: FastAPI, Node.js',
+        'Data: PostgreSQL, MongoDB, MySQL (basics)',
+        'Tools: Docker, Vercel, Tesseract OCR, Git/GitHub'
       ],
       'cat mission': [
         'Philosophy: "I learn by building."',
-        'Goal: Turn abstract algorithms into living software.',
-        'Content: Hinglish tech breakdowns for YouTube & Instagram.'
+        'Focus: Full-stack engineering and practical software.',
+        'Interests: Artificial Intelligence, Machine Learning, Generative AI.'
       ]
     };
 
